@@ -1,0 +1,39 @@
+{
+  "name": "electron-test-serialport",
+  "version": "1.0.0",
+  "description": "Minimal Electron app with serialport, cross-compilable for Windows on ARM.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --arm64",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.example.electronserialport",
+    "productName": "ElectronSerialPort",
+    "files": [
+      "main.js",
+      "index.html",
+      "node_modules/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["arm64"]
+        }
+      ]
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "serialport": "^13.0.0"
+  },
+  "devDependencies": {
+    "electron": "^37.4.0",
+    "electron-builder": "^26.0.12"
+  }
+}
